@@ -1,8 +1,6 @@
-import { Module, OnModuleInit, Logger } from '@nestjs/common';
+import { Module, Logger } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { DataSource } from 'typeorm';
-import { seedBeds } from './seed-beds';
 
 @Module({
   imports: [
@@ -20,6 +18,7 @@ import { seedBeds } from './seed-beds';
         const port = parseInt(config.get<string>('DB_PORT') || defaultPort, 10);
         const username = config.get<string>('DB_USER');
         const database = config.get<string>('DB_NAME');
+        const synchronize = config.get<string>('DB_SYNC') === 'true';
 
         logger.log(
           `Connecting to ${dbType} database: ${database} at ${host}:${port} as user: ${username}`,
@@ -32,7 +31,7 @@ import { seedBeds } from './seed-beds';
           username,
           password: config.get<string>('DB_PASSWORD'),
           database,
-          synchronize: false, // only for dev
+          synchronize,
           entities: [__dirname + '/../**/*.entity{.ts,.js}'],
           ssl: false, // important for local Docker
         };
@@ -40,16 +39,4 @@ import { seedBeds } from './seed-beds';
     }),
   ],
 })
-export class DatabaseModule implements OnModuleInit {
-  private readonly logger = new Logger(DatabaseModule.name);
-
-  constructor(private dataSource: DataSource) {}
-
-  async onModuleInit() {
-    try {
-      await seedBeds(this.dataSource);
-    } catch (error) {
-      this.logger.error('Error seeding beds:', error);
-    }
-  }
-}
+export class DatabaseModule {}

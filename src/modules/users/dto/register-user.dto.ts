@@ -1,18 +1,11 @@
-import {
-  IsEmail,
-  IsNotEmpty,
-  MinLength,
-  Matches,
-  IsEnum,
-} from 'class-validator';
-import { UserRole } from '../enums/user-role.enum';
+import { IsEmail, IsNotEmpty, MinLength, Matches } from 'class-validator';
 
 export class RegisterUserDto {
   @IsEmail({}, { message: 'Invalid email format' })
-  email: string;
+  email!: string;
 
   @IsNotEmpty({ message: 'Username is required' })
-  username: string;
+  username!: string;
 
   @IsNotEmpty({ message: 'Password is required' })
   @MinLength(8, { message: 'Password must be at least 8 characters long' })
@@ -20,11 +13,11 @@ export class RegisterUserDto {
     message:
       'Password must contain uppercase, lowercase, number, and special character',
   })
-  password: string;
+  password!: string;
 
-  @IsNotEmpty({ message: 'Role is required' })
-  @IsEnum(UserRole, {
-    message: `Role must be one of: ${Object.values(UserRole).join(', ')}`,
+  @IsNotEmpty({ message: 'Phone number is required' })
+  @Matches(/^\+?[1-9]\d{7,14}$/, {
+    message: 'Phone number must be in valid E.164 format',
   })
-  role: UserRole;
+  phoneNumber!: string;
 }

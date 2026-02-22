@@ -6,7 +6,7 @@ import { ConfigService } from '../../config/config.service';
 interface JwtPayload {
   sub: number;
   email: string;
-  role: string;
+  role?: string;
 }
 
 @Injectable()

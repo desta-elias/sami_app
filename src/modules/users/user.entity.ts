@@ -1,6 +1,4 @@
-import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from 'typeorm';
-import { Patient } from '../../patient/entities/patient.entity';
-import { UserRole } from './enums/user-role.enum';
+import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
 
 @Entity()
 export class User {
@@ -16,20 +14,26 @@ export class User {
   @Column()
   password: string;
 
+  @Column()
+  phoneNumber: string;
+
   @Column({
     type: 'enum',
-    enum: UserRole,
-    default: UserRole.PATIENT,
+    enum: ['owner', 'admin', 'client'],
+    default: 'client',
   })
-  role: UserRole;
+  UserRole: 'owner' | 'admin' | 'client';
+
+  @Column({
+    type: 'enum',
+    enum: ['pending', 'approved', 'rejected'],
+    default: 'pending',
+  })
+  adminRequestStatus: 'pending' | 'approved' | 'rejected';
 
   @Column({ nullable: true })
   refreshToken: string;
 
   @Column({ nullable: true })
   profileImageUrl: string;
-
-  // inverse relation for patients
-  @OneToMany(() => Patient, (patient) => patient.user)
-  patients: Patient[];
 }

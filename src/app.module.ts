@@ -3,10 +3,10 @@ import { ConfigModule } from '@nestjs/config';
 import { DatabaseModule } from './database/database.module';
 import { UsersModule } from './modules/users/users.module';
 import { AuthModule } from './modules/auth/auth.module';
-import { PatientsModule } from './patient/patient.module';
-import { BedModule } from './bed/bed.module';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
+import { PersonalDataModule } from './modules/personal-data/personal-data.module';
+import { FoodManagementModule } from './modules/food-management/food-management.module';
+import { OrdersModule } from './modules/orders/orders.module';
+import { PaymentsModule } from './modules/payments/payments.module';
 
 @Module({
   imports: [
@@ -14,10 +14,10 @@ import { AppService } from './app.service';
     DatabaseModule,
     UsersModule,
     AuthModule,
-    PatientsModule,
-    BedModule,
+    PersonalDataModule,
+    FoodManagementModule,
+    OrdersModule,
+    PaymentsModule,
   ],
-  controllers: [AppController],
-  providers: [AppService],
 })
 export class AppModule {}

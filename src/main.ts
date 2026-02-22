@@ -3,26 +3,15 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { ValidationPipe, Logger } from '@nestjs/common';
 import helmet from 'helmet';
-import { join } from 'path';
 import { NestExpressApplication } from '@nestjs/platform-express';
-
+import { join } from 'path';
 
 async function bootstrap() {
-  const x = 10
-  console.log('Bootstrap started with x =', x);
- 
   const logger = new Logger('Bootstrap');
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
-  // Security: Helmet helps secure your apps by setting various HTTP headers desta..........
   app.use(helmet());
 
-  // Serve static files from uploads directory
-  app.useStaticAssets(join(__dirname, '..', 'uploads'), {
-    prefix: '/uploads/',
-  });
-
-  // Enable CORS for Flutter and other frontend clients
   app.enableCors({
     origin: true,
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
@@ -34,10 +23,8 @@ async function bootstrap() {
     credentials: true,
   });
 
-  // No global prefix as it's handled by the frontend baseUrl  desta
   app.setGlobalPrefix('api');
 
-  // Global validation pipe this updatei
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
@@ -49,10 +36,13 @@ async function bootstrap() {
     }),
   );
 
+  app.useStaticAssets(join(__dirname, '..', 'uploads'), {
+    prefix: '/uploads',
+  });
+
   const basePort = parseInt(process.env.PORT ?? '3000', 10);
   const host = process.env.HOST ?? '0.0.0.0';
 
-  // Try a few ports if the preferred one is already in usez
   for (let i = 0; i < 5; i++) {
     const port = basePort + i;
     try {

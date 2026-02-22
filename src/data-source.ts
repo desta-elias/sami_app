@@ -12,10 +12,10 @@ const AppDataSource = new DataSource({
   username: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
-  synchronize: false,
+  synchronize: process.env.DB_SYNC === 'true',
   logging: true,
-  entities: [path.join(__dirname, 'dist/**/*.entity{.ts,.js}')],
-  migrations: [path.join(__dirname, 'dist/migrations/*{.ts,.js}')],
+  entities: [path.join(__dirname, '**/*.entity{.ts,.js}')],
+  migrations: [path.join(__dirname, 'migrations/*{.ts,.js}')],
 });
 
 module.exports = { AppDataSource };
